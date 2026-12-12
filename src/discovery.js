@@ -35,10 +35,73 @@ function buildAccept(amountAtomic, description, resourceUrl) {
 }
 
 export function buildX402Catalog(baseUrl = CANONICAL_URL) {
+  const endpoints = [
+    {
+      method: "GET",
+      url: `${baseUrl}/api/arxiv/search`,
+      pricing: "$0.003 USDC (Base)",
+      description: "Search ArXiv preprints by query/category with clean JSON, TL;DR, BibTeX & PDF links",
+      accepts: buildAccept(
+        PRICING.searchAtomic,
+        "Structured ArXiv paper search with BibTeX & TL;DR ($0.003 Base USDC)",
+        `${baseUrl}/api/arxiv/search`
+      ),
+    },
+    {
+      method: "GET",
+      url: `${baseUrl}/api/arxiv/paper`,
+      pricing: "$0.004 USDC (Base)",
+      description: "Deep single-paper digest: BibTeX, RIS, APA, Obsidian YAML note & RAG chunks",
+      accepts: buildAccept(
+        PRICING.paperAtomic,
+        "ArXiv paper digest, BibTeX/Obsidian citations & RAG chunks ($0.004 Base USDC)",
+        `${baseUrl}/api/arxiv/paper`
+      ),
+    },
+    {
+      method: "GET",
+      url: `${baseUrl}/api/arxiv/digest`,
+      pricing: "$0.004 USDC (Base)",
+      description: "Multi-paper topic briefing with keyword clusters, Markdown brief & BibTeX bundle",
+      accepts: buildAccept(
+        PRICING.digestAtomic,
+        "Multi-paper ArXiv topic briefing & combined BibTeX ($0.004 Base USDC)",
+        `${baseUrl}/api/arxiv/digest`
+      ),
+    },
+    {
+      method: "GET",
+      url: `${baseUrl}/api/sample/search`,
+      pricing: "FREE",
+      description: "Deterministic ArXiv search & BibTeX sample",
+    },
+    {
+      method: "GET",
+      url: `${baseUrl}/api/sample/paper`,
+      pricing: "FREE",
+      description: "Deterministic single-paper TL;DR, RAG chunks & Obsidian note sample",
+    },
+    {
+      method: "GET",
+      url: `${baseUrl}/api/sample/digest`,
+      pricing: "FREE",
+      description: "Deterministic topic briefing Markdown & BibTeX bundle sample",
+    },
+  ];
+
   return {
     version: "x402/2",
     x402Version: 2,
     service: `${SERVICE_NAME} — Zero-Key ArXiv Paper Search, BibTeX/Obsidian Compiler & RAG Digest API`,
+    payTo: PAY_TO_ADDRESS,
+    network: "eip155:8453",
+    sampleUrl: `${baseUrl}/api/sample/search`,
+    resources: [
+      `${baseUrl}/api/arxiv/search`,
+      `${baseUrl}/api/arxiv/paper`,
+      `${baseUrl}/api/arxiv/digest`,
+    ],
+    accepts: endpoints[0].accepts,
     provider: {
       name: SERVICE_NAME,
       description:
@@ -62,59 +125,7 @@ export function buildX402Catalog(baseUrl = CANONICAL_URL) {
         "compile_topic_briefing_paid",
       ],
     },
-    resources: [
-      {
-        method: "GET",
-        url: `${baseUrl}/api/sample/search`,
-        pricing: "FREE",
-        description: "Deterministic ArXiv search & BibTeX sample",
-      },
-      {
-        method: "GET",
-        url: `${baseUrl}/api/sample/paper`,
-        pricing: "FREE",
-        description: "Deterministic single-paper TL;DR, RAG chunks & Obsidian note sample",
-      },
-      {
-        method: "GET",
-        url: `${baseUrl}/api/sample/digest`,
-        pricing: "FREE",
-        description: "Deterministic topic briefing Markdown & BibTeX bundle sample",
-      },
-      {
-        method: "GET",
-        url: `${baseUrl}/api/arxiv/search`,
-        pricing: "$0.003 USDC (Base)",
-        description: "Search ArXiv preprints by query/category with clean JSON, TL;DR, BibTeX & PDF links",
-        accepts: buildAccept(
-          PRICING.searchAtomic,
-          "Structured ArXiv paper search with BibTeX & TL;DR ($0.003 Base USDC)",
-          `${baseUrl}/api/arxiv/search`
-        ),
-      },
-      {
-        method: "GET",
-        url: `${baseUrl}/api/arxiv/paper`,
-        pricing: "$0.004 USDC (Base)",
-        description: "Deep single-paper digest: BibTeX, RIS, APA, Obsidian YAML note & RAG chunks",
-        accepts: buildAccept(
-          PRICING.paperAtomic,
-          "ArXiv paper digest, BibTeX/Obsidian citations & RAG chunks ($0.004 Base USDC)",
-          `${baseUrl}/api/arxiv/paper`
-        ),
-      },
-      {
-        method: "GET",
-        url: `${baseUrl}/api/arxiv/digest`,
-        pricing: "$0.004 USDC (Base)",
-        description: "Multi-paper topic briefing with keyword clusters, Markdown brief & BibTeX bundle",
-        accepts: buildAccept(
-          PRICING.digestAtomic,
-          "Multi-paper ArXiv topic briefing & combined BibTeX ($0.004 Base USDC)",
-          `${baseUrl}/api/arxiv/digest`
-        ),
-      },
-    ],
+    endpoints,
   };
 }
 
