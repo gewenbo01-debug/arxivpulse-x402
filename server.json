@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gewenbo01-debug/arxivpulse-x402",
+  "description": "Zero-key ArXiv search, BibTeX/Obsidian compiler, RAG chunker & topic digest via MCP or x402.",
+  "repository": {
+    "url": "https://github.com/gewenbo01-debug/arxivpulse-x402",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://arxiv.psyverse.fun/mcp"
+    }
+  ]
+}

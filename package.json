@@ -1,0 +1,25 @@
+{
+  "name": "arxivpulse-x402",
+  "version": "1.0.0",
+  "description": "Zero-API-key ArXiv paper search, BibTeX/RIS/Obsidian citation compiler, RAG chunker & topic digest API via x402 Base USDC & MCP.",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "arxivpulse-x402": "bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/verify.mjs"
+  },
+  "keywords": [
+    "arxiv",
+    "research",
+    "bibtex",
+    "rag",
+    "mcp",
+    "x402",
+    "usdc",
+    "ai-agent"
+  ],
+  "license": "MIT"
+}
