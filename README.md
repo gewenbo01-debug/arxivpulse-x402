@@ -1,5 +1,7 @@
 # ArxivPulse x402 · ArXiv Search, BibTeX & RAG Digest API
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gewenbo01-debug-arxivpulse-x402-e59cd101/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gewenbo01-debug-arxivpulse-x402-e59cd101)
+
 Zero-API-key ArXiv preprint search, BibTeX/RIS/APA/Obsidian citation compiler, sentence-aligned RAG chunker, and topic briefings via x402 Base USDC ($0.003–$0.004) or Streamable HTTP / stdio MCP.
 
 ## Links
